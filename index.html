@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLT: The Decentralized Digital Revolution</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #1f2937;
+            scroll-behavior: smooth; /* Enable smooth scrolling */
+        }
+        /* Active link styling for desktop */
+        .nav-link.active {
+            color: #4f46e5; /* indigo-600 */
+            font-weight: 600;
+            border-bottom: 2px solid #4f46e5;
+        }
+        /* Active link styling for mobile */
+        .mobile-nav-link.active {
+            background-color: #4f46e5;
+            color: white;
+        }
+
+        /* ===================================================================
+        CSS OPERATION: DARK MODE IMPLEMENTATION
+        ===================================================================
+        */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #111827; /* Dark Gray background */
+                color: #f3f4f6; /* Light Gray text */
+            }
+            /* Header and navigation elements */
+            .bg-white {
+                background-color: #1f2937 !important; /* Darker header */
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            }
+            .text-gray-600 {
+                color: #9ca3af !important; /* Lighter gray for nav links */
+            }
+            .text-gray-800 {
+                color: #e5e7eb !important; /* Lighter heading text */
+            }
+            .text-gray-700 {
+                color: #d1d5db !important;
+            }
+            .text-gray-900 {
+                color: #f3f4f6 !important;
+            }
+            
+            /* Feature Cards and Sections */
+            .feature-card {
+                background-color: #1f2937; /* Card background */
+                border-color: #374151; /* Card border */
+            }
+            .text-gray-600, .text-gray-500 {
+                color: #a1a1aa !important; /* Card content text */
+            }
+            
+            /* Section background overrides (using !important because of Tailwind classes) */
+            .bg-indigo-100 { background-color: #3730a3 !important; }
+            .border-indigo-500 { border-color: #818cf8 !important; }
+            .bg-green-100 { background-color: #065f46 !important; }
+            .border-green-500 { border-color: #34d399 !important; }
+            .bg-blue-100 { background-color: #1e40af !important; }
+            .border-blue-500 { border-color: #60a5fa !important; }
+            .bg-red-100 { background-color: #991b1b !important; }
+            .border-red-500 { border-color: #f87171 !important; }
+
+            /* Footer */
+            .bg-gray-800 {
+                background-color: #1f2937 !important;
+            }
+
+            /* Dark mode for modal */
+            #detail-modal-content {
+                background-color: #1f2937 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app" class="min-h-screen">
+        <!-- Header/Navbar -->
+        <header class="bg-white shadow-lg sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <div class="text-2xl font-bold text-indigo-600">DLT Explorer</div>
+                
+                <!-- Desktop Navigation -->
+                <nav id="desktop-nav" class="hidden sm:block space-x-4">
+                    <a href="#financial" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Finance</a>
+                    <a href="#supplychain" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Supply Chain</a>
+                    <a href="#governance" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Governance</a>
+                    <a href="#healthcare" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Healthcare</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-button" class="sm:hidden p-2 rounded-md text-gray-600 hover:text-indigo-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-expanded="false">
+                    <i data-lucide="Menu" id="menu-icon" class="w-6 h-6"></i>
+                    <i data-lucide="X" id="close-icon" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+             <!-- Mobile Menu -->
+            <div id="mobile-menu" class="sm:hidden hidden pb-2">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="#financial" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50">Finance</a>
+                    <a href="#supplychain" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50">Supply Chain</a>
+                    <a href="#governance" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50">Governance</a>
+                    <a href="#healthcare" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50">Healthcare</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="bg-indigo-700 text-white py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl sm:text-6xl font-extrabold mb-4">The Decentralized Digital Revolution</h1>
+                <p class="text-xl sm:text-2xl font-light opacity-90">Distributed Ledger Technology (DLT) is creating a tamper-proof and shared record, radically enhancing security, transparency, and efficiency across multiple sectors.</p>
+                <div class="mt-8">
+                     <a href="#financial" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full text-indigo-700 bg-white hover:bg-indigo-50 transition duration-150 shadow-md">
+                        Explore Use Cases
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+            <!-- Utility function to create a feature card for reuse -->
+            <script>
+                // Data mapping for sections and items
+                const sectionsData = [
+                    {
+                        id: 'financial',
+                        title: 'Financial Services (Beyond Crypto & NFTs)',
+                        icon: 'Wallet',
+                        color: 'bg-indigo-100 border-indigo-500',
+                        items: [
+                            {
+                                title: 'Real-Time Global Payments & Settlement',
+                                idea: 'Use DLT to execute cross-border payments instantly and 24/7, bypassing slow, legacy systems like SWIFT.',
+                                impact: 'Reduces transaction costs and settlement times from days to seconds, unlocking billions in liquidity for banks and corporations.',
+                                icon: 'Send'
+                            },
+                            {
+                                title: 'Tokenization of Real-World Assets (RWA)',
+                                idea: 'Represent fractional ownership of assets—like real estate, fine art, private equity, or gold—as digital tokens on a blockchain.',
+                                impact: 'Democratizes investment by allowing smaller investors to buy a fraction of a high-value asset, increasing asset liquidity, and automating dividend or rental payouts via smart contracts.',
+                                icon: 'LandPlot'
+                            },
+                            {
+                                title: 'Decentralized Identity (DID)',
+                                idea: 'Give individuals sovereign control over their identity data. Users store verified credentials on a private, encrypted digital wallet.',
+                                impact: 'Eliminates identity theft, streamlines KYC processes for banks, and empowers users to control who accesses their information.',
+                                icon: 'Fingerprint'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'supplychain',
+                        title: 'Supply Chain Management & Logistics',
+                        icon: 'Truck',
+                        color: 'bg-green-100 border-green-500',
+                        items: [
+                            {
+                                title: 'End-to-End Product Traceability',
+                                idea: 'Track every component and movement of a product—from raw material source to the consumer—on a shared ledger using IoT sensors.',
+                                impact: 'Combats counterfeiting and allows for near-instant identification of contamination sources, improving public safety and speeding up recalls.',
+                                icon: 'PackageCheck'
+                            },
+                            {
+                                title: 'Automated Trade Finance',
+                                idea: 'Use smart contracts to automatically release payments to suppliers once conditions (e.g., "shipment arrives") are digitally met and recorded on the ledger.',
+                                impact: 'Reduces reliance on paper-based Letters of Credit, lowers administrative costs, and accelerates global trade flows.',
+                                icon: 'ScrollText'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'governance',
+                        title: 'Governance, Public Records, and Voting',
+                        icon: 'Scale',
+                        color: 'bg-blue-100 border-blue-500',
+                        items: [
+                            {
+                                title: 'Secure, Transparent Voting Systems',
+                                idea: 'Implement secure, blockchain-based voting where every vote is cryptographically verified and recorded as an immutable transaction.',
+                                impact: 'Drastically increases trust in election outcomes, allows for instant auditing, and enables secure remote voting without the risk of double-voting or tampering.',
+                                icon: 'Vote'
+                            },
+                            {
+                                title: 'Digital Land and Property Registries',
+                                idea: 'Move paper-based land ownership records onto a blockchain.',
+                                impact: 'Eliminates title fraud, speeds up property transfers, and provides an unalterable, global source of truth for who owns what.',
+                                icon: 'Home'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'healthcare',
+                        title: 'Healthcare & Data Management',
+                        icon: 'HeartPulse',
+                        color: 'bg-red-100 border-red-500',
+                        items: [
+                            {
+                                title: 'Interoperable Electronic Health Records (EHR)',
+                                idea: 'Store encrypted patient medical records (EHRs) on a decentralized ledger. The patient holds the private key and grants temporary access.',
+                                impact: 'Improves care coordination and enables patients to sell anonymized data to research institutions securely.',
+                                icon: 'ClipboardList'
+                            },
+                            {
+                                title: 'Drug and Vaccine Provenance',
+                                idea: 'Track pharmaceuticals from the manufacturer to the point of use to prevent counterfeit drugs from entering the supply chain.',
+                                impact: 'Ensures patient safety and helps regulatory bodies quickly isolate and remove compromised batches.',
+                                icon: 'Syringe'
+                            }
+                        ]
+                    }
+                ];
+
+                const sectionMap = {};
+                sectionsData.forEach(section => {
+                    sectionMap[section.id] = section.items;
+                });
+
+
+                function createSection(section) {
+                    const sectionHtml = `
+                        <section id="${section.id}" class="py-12 my-8 border-b-4 ${section.color.split(' ')[2]} ${section.color.split(' ')[1]} rounded-xl section-target">
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-8 flex items-center">
+                                <i data-lucide="${section.icon}" class="w-8 h-8 mr-3 text-indigo-600"></i>
+                                ${section.title}
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                ${section.items.map((item, index) => createCard(item, section.id, index)).join('')}
+                            </div>
+                        </section>
+                    `;
+                    return sectionHtml;
+                }
+
+                function createCard(item, sectionId, index) {
+                    // Added onclick event to trigger the modal
+                    return `
+                        <div class="feature-card bg-white p-6 rounded-xl shadow-lg transition duration-300 transform hover:scale-[1.02] border border-gray-100 cursor-pointer" onclick="showDetails('${sectionId}', ${index})">
+                            <div class="flex items-center mb-4">
+                                <i data-lucide="${item.icon}" class="w-6 h-6 mr-3 text-indigo-500"></i>
+                                <h3 class="text-xl font-bold text-gray-900">${item.title}</h3>
+                            </div>
+                            <h4 class="text-base font-semibold text-gray-700 mb-2">Idea:</h4>
+                            <p class="text-gray-600 mb-4 text-sm">${item.idea}</p>
+                            <h4 class="text-base font-semibold text-gray-700 mb-2">Impact:</h4>
+                            <p class="text-gray-500 text-sm">${item.impact}</p>
+                        </div>
+                    `;
+                }
+                
+                // --- Modal Functions ---
+                function showDetails(sectionId, itemIndex) {
+                    const item = sectionMap[sectionId][itemIndex];
+                    
+                    document.getElementById('modal-title').innerText = item.title;
+                    document.getElementById('modal-idea-text').innerText = item.idea;
+                    document.getElementById('modal-impact-text').innerText = item.impact;
+                    
+                    document.getElementById('detail-modal').classList.remove('hidden');
+                }
+
+                function closeDetails() {
+                    document.getElementById('detail-modal').classList.add('hidden');
+                }
+
+                document.addEventListener('DOMContentLoaded', () => {
+                    const main = document.querySelector('main');
+                    sectionsData.forEach(section => {
+                        main.insertAdjacentHTML('beforeend', createSection(section));
+                    });
+                    
+                    // Initialize Icons
+                    lucide.createIcons();
+
+                    // --- Mobile Menu Toggle Functionality ---
+                    const menuButton = document.getElementById('menu-button');
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    const menuIcon = document.getElementById('menu-icon');
+                    const closeIcon = document.getElementById('close-icon');
+
+                    function toggleMobileMenu() {
+                        const isExpanded = mobileMenu.classList.contains('hidden');
+                        
+                        if (isExpanded) {
+                            mobileMenu.classList.remove('hidden');
+                            menuIcon.classList.add('hidden');
+                            closeIcon.classList.remove('hidden');
+                        } else {
+                            mobileMenu.classList.add('hidden');
+                            menuIcon.classList.remove('hidden');
+                            closeIcon.classList.add('hidden');
+                        }
+                    }
+
+                    menuButton.addEventListener('click', toggleMobileMenu);
+
+                    // Close mobile menu when a link is clicked
+                    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            mobileMenu.classList.add('hidden');
+                            menuIcon.classList.remove('hidden');
+                            closeIcon.classList.add('hidden');
+                        });
+                    });
+
+
+                    // --- Active Link Highlighting on Scroll ---
+                    const sections = document.querySelectorAll('.section-target');
+                    const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+
+                    function updateActiveLink() {
+                        let current = '';
+                        // Determine the current section in view
+                        sections.forEach(section => {
+                            const sectionTop = section.offsetTop - 150; // Offset for fixed header
+                            const sectionHeight = section.clientHeight;
+                            if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                                current = section.getAttribute('id');
+                            }
+                        });
+
+                        // Set active class on the corresponding links
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').includes(current)) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+
+                    window.addEventListener('scroll', updateActiveLink);
+                    // Initial call to set the active link for the first section if visible
+                    updateActiveLink(); 
+
+                    // --- Event Listeners for Modal Closing ---
+                    document.getElementById('modal-close-button').addEventListener('click', closeDetails);
+                    document.getElementById('detail-modal').addEventListener('click', (e) => {
+                        if (e.target.id === 'detail-modal') {
+                            closeDetails();
+                        }
+                    });
+                });
+            </script>
+
+            <!-- Sections will be inserted here by JavaScript -->
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white p-6 mt-12">
+            <div class="max-w-7xl mx-auto text-center">
+                <p class="text-sm">&copy; 2025 DLT Explorer. Data derived from the Disruptive Potential of DLT analysis.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Feature Detail Modal (Initially Hidden) -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-gray-900 bg-opacity-75 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div id="detail-modal-content" class="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-auto transform transition-all p-6 sm:p-8">
+            <div class="flex justify-between items-start mb-4">
+                <h3 id="modal-title" class="text-2xl font-bold text-indigo-700"></h3>
+                <button id="modal-close-button" class="text-gray-400 hover:text-gray-600 transition duration-150">
+                    <i data-lucide="X" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Idea -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-700 mb-1 flex items-center">
+                        <i data-lucide="Lightbulb" class="w-5 h-5 mr-2 text-indigo-500"></i>
+                        The Decentralized Idea
+                    </h4>
+                    <p id="modal-idea-text" class="text-gray-600"></p>
+                </div>
+
+                <!-- Impact -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-700 mb-1 flex items-center">
+                        <i data-lucide="Zap" class="w-5 h-5 mr-2 text-indigo-500"></i>
+                        Revolutionary Impact
+                    </h4>
+                    <p id="modal-impact-text" class="text-gray-600"></p>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="closeDetails()" class="px-6 py-2 bg-indigo-600 text-white font-medium rounded-full hover:bg-indigo-700 transition duration-150 shadow-md">
+                    Got it! Close Details
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
